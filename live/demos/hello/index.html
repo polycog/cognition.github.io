@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello</title>
+  <meta name="description" content="The model picks an intent; code writes the reply">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../template/webdemo.css">
+  <!-- the Polycog look; remove this line for the neutral template style -->
+  <link rel="stylesheet" href="../../template/polycog-theme.css">
+  <style>
+    .hello-intents { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+    .hello-intents li {
+      padding: 6px 12px; border: 1px solid var(--wd-border); border-radius: 999px;
+      color: var(--wd-muted); font-size: 0.9rem; transition: all 0.2s;
+    }
+    /* the intent the model picked (data-bind-aria-current sets the attribute) */
+    .hello-intents li[aria-current] { color: var(--wd-accent-text); background: var(--wd-accent); border-color: var(--wd-accent); }
+    .hello-reply { font-size: 1.15rem; margin: 0; }
+  </style>
+</head>
+<body>
+  <main class="wd-page">
+    <header class="wd-header">
+      <p class="wd-eyebrow">Cognition demo</p>
+      <h1>Hello</h1>
+      <p>A language model only picks what you want from a fixed menu. Plain code writes the reply.</p>
+    </header>
+
+    <!-- submitting runs the Python action ask(message) -->
+    <form class="wd-card" data-action="ask">
+      <h2>Say something</h2>
+      <label class="wd-field">
+        <span class="wd-sr">Your message</span>
+        <input name="message" data-value="message" autocomplete="off" placeholder="Tell me a joke">
+      </label>
+      <div class="wd-chips" aria-label="Examples">
+        <!-- fixed arguments: example(text=...) puts the text in the box -->
+        <button type="button" class="wd-chip" data-action="example" data-arg-text="Tell me something funny">Something funny</button>
+        <button type="button" class="wd-chip" data-action="example" data-arg-text="What time is it?">The time</button>
+        <button type="button" class="wd-chip" data-action="example" data-arg-text="Hi there, how are you?">A greeting</button>
+        <button type="button" class="wd-chip" data-action="example" data-arg-text="Can you book me a flight?">Something else</button>
+      </div>
+      <button type="submit" class="wd-btn">Ask</button>
+    </form>
+
+    <section class="wd-card" data-show="reply" hidden>
+      <h2>What happened</h2>
+      <p class="wd-muted" style="margin-top: 0">The model chose one intent:</p>
+      <ul class="hello-intents">
+        <li data-bind-aria-current="chosen.joke">Joke</li>
+        <li data-bind-aria-current="chosen.time_or_date">Time or date</li>
+        <li data-bind-aria-current="chosen.greeting">Greeting</li>
+        <li data-bind-aria-current="chosen.other">Something else</li>
+      </ul>
+      <p class="wd-muted">Code answered:</p>
+      <p class="hello-reply" data-text="reply"></p>
+    </section>
+
+    <section class="wd-card">
+      <h2>What ran where</h2>
+      <div data-ledger></div>
+      <details style="margin-top: 16px">
+        <summary>Python log</summary>
+        <div data-log style="margin-top: 8px"></div>
+      </details>
+    </section>
+  </main>
+
+  <script type="module">
+    import config from "./demo.config.js";
+    import { start } from "../../template/webdemo.js";
+    start(config);
+  </script>
+</body>
+</html>

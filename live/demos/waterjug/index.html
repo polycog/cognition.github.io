@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WaterJug</title>
+  <meta name="description" content="Language at the edges, planning in your browser">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="../../template/webdemo.css">
+  <!-- the Polycog look; remove this line for the neutral template style -->
+  <link rel="stylesheet" href="../../template/polycog-theme.css">
+  <style>
+    .wj-page { max-width: 72rem; }
+    .wj-main { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .wj-left { display: grid; gap: 20px; }
+    @media (max-width: 52rem) { .wj-main { grid-template-columns: 1fr; } }
+
+    .wj-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .wj-fields .wide { grid-column: 1 / -1; }
+    .wj-contract {
+      background: var(--wd-surface-2);
+      border-left: 3px solid var(--pc-gold, var(--wd-warning));
+      padding: 10px 12px;
+      margin: 0 0 12px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* the stage: the one bold element */
+    .jug-caption { text-align: center; color: var(--wd-muted); margin: 0 0 8px; min-height: 1.5em; }
+    .jug-row {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: clamp(1rem, 4vw, 3rem); min-height: 18rem; padding: 12px 8px 0;
+      border-bottom: 2px solid color-mix(in srgb, var(--wd-muted) 55%, transparent);
+    }
+    .jug { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .jug-glass {
+      --glass: color-mix(in srgb, var(--wd-muted) 70%, transparent);
+      position: relative; width: clamp(3.5rem, 9vw, 5.5rem);
+      border: 3px solid var(--glass); border-top: 0; border-radius: 0 0 14px 14px; overflow: hidden;
+      background: repeating-linear-gradient(to top, transparent 0, transparent calc(var(--unit) - 1px),
+        color-mix(in srgb, var(--glass) 40%, transparent) calc(var(--unit) - 1px),
+        color-mix(in srgb, var(--glass) 40%, transparent) var(--unit));
+      transition: border-color 0.25s;
+    }
+    .jug-glass.no-ticks { background: none; }
+    .jug-glass::before { content: ""; position: absolute; top: 0; left: -3px; right: -3px; height: 3px; background: var(--glass); }
+    .jug-water {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0;
+      background: linear-gradient(to bottom, color-mix(in srgb, var(--wd-water) 65%, white), var(--wd-water));
+      transition: height var(--wd-step-ms, 420ms) cubic-bezier(.3, .7, .3, 1);
+    }
+    .jug-target { position: absolute; left: -3px; right: -3px; border-top: 2px dashed var(--pc-gold, var(--wd-warning)); z-index: 1; }
+    .jug-label { font-variant-numeric: tabular-nums; }
+    .jug-label small { color: var(--wd-muted); }
+    .jug.is-src .jug-glass { --glass: var(--wd-accent); }
+    .jug.is-dst .jug-glass { --glass: color-mix(in srgb, var(--wd-accent) 60%, transparent); }
+    .jug.is-hit .jug-label strong { color: var(--pc-gold, var(--wd-warning)); }
+    .jug-empty { align-self: center; color: var(--wd-muted); max-width: 28ch; text-align: center; margin: auto; padding: 6rem 0; }
+    @media (prefers-reduced-motion: reduce) { .jug-water { transition: none; } }
+
+    .wj-stat { text-align: center; color: var(--wd-muted); font-size: 0.92rem; margin: 10px 0 0; min-height: 1.4em; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <main class="wd-page wj-page">
+    <header class="wd-header">
+      <p class="wd-eyebrow">Cognition demo</p>
+      <h1>Water jugs, solved in your browser</h1>
+      <p>Describe a puzzle in plain words. A language model turns it into a typed contract, and the
+        cognition planner searches for the answer, all on your machine.</p>
+    </header>
+
+    <div class="wj-main">
+      <div class="wj-left">
+        <!-- 1. language -> contract: read_puzzle(description) -->
+        <form class="wd-card" data-action="read_puzzle">
+          <h2>Describe the puzzle</h2>
+          <label class="wd-field">
+            <span class="wd-sr">Puzzle description</span>
+            <textarea name="description" rows="3" maxlength="500" data-value="description"
+              placeholder="I have a 3-litre and a 5-litre jug and need exactly 4 litres."></textarea>
+          </label>
+          <div class="wd-chips" aria-label="Example puzzles">
+            <button type="button" class="wd-chip" data-action="example"
+              data-arg-text="I have a 3 liter jug and a 5 liter jug. How do I measure exactly 4 liters?">3 and 5, get 4</button>
+            <button type="button" class="wd-chip" data-action="example"
+              data-arg-text="Jugs of 8, 5 and 3 pints, all empty. I need exactly 4 pints in the 8-pint jug.">8, 5 and 3</button>
+            <button type="button" class="wd-chip" data-action="example"
+              data-arg-text="Two buckets, 7 and 11 gallons, and I want 2 gallons in either.">7 and 11, get 2</button>
+          </div>
+          <button type="submit" class="wd-btn">Read the puzzle</button>
+          <p class="wd-msg-line" role="status" data-text="read_msg" data-bind-data-tone="read_tone"></p>
+        </form>
+
+        <!-- 2. contract -> plan: plan(caps, target, target_jug); each edit runs check(...) -->
+        <form class="wd-card" data-action="plan">
+          <h2>Check the contract</h2>
+          <p class="wd-muted" style="margin-top: 0">This is everything the language model is allowed to produce.
+            Edit it freely; planning only ever reads these fields.</p>
+          <div class="wj-fields">
+            <label class="wd-field wide"><span>Jug capacities, separated by commas</span>
+              <input name="caps" value="3, 5" inputmode="numeric" autocomplete="off"
+                     data-value="caps" data-action="check" data-on="input" data-debounce="150"></label>
+            <label class="wd-field"><span>Target amount</span>
+              <input name="target" type="number" min="1" max="1000" value="4"
+                     data-value="target" data-action="check" data-on="input" data-debounce="150"></label>
+            <label class="wd-field"><span>Jug that must hold it</span>
+              <select name="target_jug" data-options="jug_options" data-value="target_jug" data-action="check"></select></label>
+          </div>
+          <pre class="wj-contract" aria-label="Typed contract" data-text="contract_json" data-show="contract_json"></pre>
+          <p class="wd-msg-line" data-tone="error" data-text="contract_error" data-show="contract_error" hidden></p>
+          <p class="wd-msg-line" data-tone="warning" data-text="contract_hint" data-show="contract_hint" hidden></p>
+          <div class="wd-row">
+            <button type="submit" class="wd-btn" data-bind-disabled="plan_disabled">Plan in my browser</button>
+            <button type="button" class="wd-btn wd-btn-quiet" data-cancel="plan" data-show="$busy_plan" hidden>Stop search</button>
+          </div>
+          <p class="wd-msg-line" data-text="plan_msg" data-bind-data-tone="plan_tone"></p>
+        </form>
+      </div>
+
+      <!-- 3. the plan: the stage, playback, and the numbered steps -->
+      <section class="wd-card" data-player="plan_frames" data-frame="frame">
+        <h2>The plan</h2>
+        <div data-render="jugs" aria-live="polite"></div>
+        <p class="wj-stat" data-text="search_stat"></p>
+        <div data-player-controls></div>
+        <ol data-player-steps></ol>
+      </section>
+    </div>
+
+    <section class="wd-card">
+      <h2>What ran where</h2>
+      <div data-ledger></div>
+      <details style="margin-top: 16px">
+        <summary>Python log</summary>
+        <div data-log style="margin-top: 8px"></div>
+      </details>
+    </section>
+  </main>
+
+  <script type="module">
+    import "./ui.js";
+    import config from "./demo.config.js";
+    import { start } from "../../template/webdemo.js";
+    start(config);
+  </script>
+</body>
+</html>

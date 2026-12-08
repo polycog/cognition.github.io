@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cognition demos</title>
+  <meta name="description" content="Neurosymbolic agents running entirely in your browser">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="template/webdemo.css">
+  <link rel="stylesheet" href="template/polycog-theme.css">
+  <script>
+    // apply the saved light/dark choice before first paint (the button below then takes over)
+    try {
+      const t = localStorage.getItem("webdemo:theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
+  <style>
+    .demo-list { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+    .demo-card { display: grid; grid-template-rows: auto 1fr auto; text-decoration: none; color: inherit; }
+    .demo-card img { width: 44px; height: 44px; margin-bottom: 14px; }
+    .demo-card h2 { font-family: var(--pc-font-display, inherit); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.025em; margin: 0 0 10px; }
+    .demo-card p { color: var(--wd-muted); margin: 0 0 16px; }
+    .demo-card .wd-eyebrow { margin: 0; }
+  </style>
+</head>
+<body>
+  <main class="wd-page">
+    <header class="wd-header">
+      <p class="wd-eyebrow">Polycog</p>
+      <h1>Cognition demos</h1>
+      <p>Neurosymbolic agents running entirely in your browser: Python in Pyodide, a language model on your GPU.</p>
+    </header>
+
+    <div class="demo-list">
+      <a class="wd-card demo-card" href="demos/hello/" target="_blank">
+        <div><img src="demos/hello/icon.svg" alt=""><h2>Hello</h2></div>
+        <p>The smallest demo: a language model sorts your message into one of a few intents, and plain code writes the reply. Start here when making a new demo.</p>
+        <span class="wd-eyebrow">Open demo</span>
+      </a>
+      <a class="wd-card demo-card" href="demos/waterjug/" target="_blank">
+        <div><img src="demos/waterjug/icon.svg" alt=""><h2>Water jugs</h2></div>
+        <p>A language model reads a puzzle into a typed contract you can edit; cognition's planner finds the shortest solution and plays it back.</p>
+        <span class="wd-eyebrow">Open demo</span>
+      </a>
+      <a class="wd-card demo-card" href="demos/blocks/" target="_blank">
+        <div><img src="demos/blocks/icon.svg" alt=""><h2>Blocks World</h2></div>
+        <p>A language model reads where the blocks are and where they should go, either as facts that code assembles or as stacks it writes itself; cognition's planner, breadth-first or A*, finds the fewest moves.</p>
+        <span class="wd-eyebrow">Open demo</span>
+      </a>
+    </div>
+  </main>
+
+  <script type="module">
+    import { themeToggle } from "./template/webdemo.js";
+    themeToggle();
+  </script>
+</body>
+</html>

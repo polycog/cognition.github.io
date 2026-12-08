@@ -1,0 +1,275 @@
+{
+ "webdemo_pyodide_version": "314.0.8",
+ "info": {
+  "abi_version": "2026_0",
+  "arch": "wasm32",
+  "platform": "emscripten_5_0_3",
+  "python": "3.14.2"
+ },
+ "packages": {
+  "annotated-types": {
+   "depends": [],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/annotated_types-0.7.0-py3-none-any.whl",
+   "imports": [
+    "annotated_types"
+   ],
+   "install_dir": "site",
+   "name": "annotated-types",
+   "package_type": "package",
+   "sha256": "6541523b4b16c1953d2fc9b82fb86c540eea9f78fca329ab371ed13a8b0faa51",
+   "tool": {},
+   "unvendored_tests": true,
+   "version": "0.7.0"
+  },
+  "anyio": {
+   "depends": [
+    "sniffio",
+    "typing-extensions"
+   ],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/anyio-4.13.0-py3-none-any.whl",
+   "imports": [
+    "anyio"
+   ],
+   "install_dir": "site",
+   "name": "anyio",
+   "package_type": "package",
+   "sha256": "ea08c971f29d33d940864407ceb08601836ac8924d3b4f27db6612ed47faeafc",
+   "tool": {},
+   "unvendored_tests": false,
+   "version": "4.13.0"
+  },
+  "genai-prices": {
+   "name": "genai-prices",
+   "version": "0.2.5",
+   "file_name": "https://files.pythonhosted.org/packages/ef/b7/b72d69ed599146e2a7ca1f484cda17878810205b9ce28fbf5c7a30138fee/genai_prices-0.2.5-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "864883e3b52031840b8240283c0a3b4ba22315b588e7fe2876025e38194179fc",
+   "imports": [],
+   "depends": [
+    "httpx2",
+    "pydantic"
+   ]
+  },
+  "griffelib": {
+   "name": "griffelib",
+   "version": "2.4.1",
+   "file_name": "https://files.pythonhosted.org/packages/de/02/1156d5f5307f573b901b14373848b84e69ca6cab09169b8cc97d16a181f9/griffelib-2.4.1-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "76bc562f936ad1ce198d2cf6d0731bd5c92a7d934b69ef828ef22ee0ffdb62ce",
+   "imports": [],
+   "depends": []
+  },
+  "httpx2": {
+   "name": "httpx2",
+   "version": "2.17.0",
+   "file_name": "https://files.pythonhosted.org/packages/a6/3c/6112b7c372a84a332db85f208ba31fccf9287d6ca67d6107c454e00ba4f3/httpx2-2.17.0-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1",
+   "imports": [],
+   "depends": [
+    "httpx2-jsfetch",
+    "idna"
+   ]
+  },
+  "httpx2-jsfetch": {
+   "name": "httpx2-jsfetch",
+   "version": "1.0",
+   "file_name": "https://files.pythonhosted.org/packages/9b/43/832f631d32e4f1211caa2ba368317739fe71f0b8530e4c9d15dc454bac2a/httpx2_jsfetch-1.0-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32",
+   "imports": [],
+   "depends": []
+  },
+  "idna": {
+   "name": "idna",
+   "version": "3.20",
+   "file_name": "https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+   "imports": [],
+   "depends": []
+  },
+  "logfire-api": {
+   "name": "logfire-api",
+   "version": "6.1.0",
+   "file_name": "https://files.pythonhosted.org/packages/39/0d/4356b6c245d5108f992c4ebc49b0283cbdd52138a6402961737bd009a3f1/logfire_api-6.1.0-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "9af930e4ddb881c357f9b7202efc6f428a5d60aba44a447c58290ab50408ac7f",
+   "imports": [],
+   "depends": []
+  },
+  "networkx": {
+   "name": "networkx",
+   "version": "3.7",
+   "file_name": "https://files.pythonhosted.org/packages/7e/cd/fe58041e9011f307c490e3e17dd48cc516448f7c698a3f2d9d9d65d7e6a8/networkx-3.7-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+   "imports": [
+    "networkx"
+   ],
+   "depends": []
+  },
+  "opentelemetry-api": {
+   "name": "opentelemetry-api",
+   "version": "1.45.3",
+   "file_name": "https://files.pythonhosted.org/packages/47/20/9cae605f31522831fdda12161c543b011295177d5179dcf48b3f3d89913c/opentelemetry_api-1.45.3-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "7b9fcabfdfda5167446caa86641f085915fc1eb7ea9cbd23038c861f6a3c02bf",
+   "imports": [],
+   "depends": [
+    "typing-extensions"
+   ]
+  },
+  "polycog-cognition": {
+   "name": "polycog-cognition",
+   "version": "1.0.6",
+   "file_name": "https://files.pythonhosted.org/packages/af/f6/10992a624ecfc2ea9b0ff9eb69c5c574e434239d3c70f15d3f9217dce789/polycog_cognition-1.0.6-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "7785332b7b151ddd02aa0f99bea96af05f90ba7238643a5ca10d994a93343491",
+   "imports": [
+    "cognition"
+   ],
+   "depends": [
+    "networkx",
+    "pydantic-ai-slim"
+   ]
+  },
+  "pydantic": {
+   "depends": [
+    "typing-extensions",
+    "pydantic_core",
+    "annotated-types",
+    "typing-inspection"
+   ],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pydantic-2.12.5-py3-none-any.whl",
+   "imports": [
+    "pydantic"
+   ],
+   "install_dir": "site",
+   "name": "pydantic",
+   "package_type": "package",
+   "sha256": "04854875001e07a8a74d87b7c80296cba168773d8c9804e232d695f82484d7d7",
+   "tool": {},
+   "unvendored_tests": false,
+   "version": "2.12.5"
+  },
+  "pydantic-ai-slim": {
+   "name": "pydantic-ai-slim",
+   "version": "2.78.0",
+   "file_name": "https://files.pythonhosted.org/packages/5a/3c/517f0485239a35dab9c2f3c67aa78d11d103338ed212beb7d9309d1faaec/pydantic_ai_slim-2.78.0-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "74f2adb129890153e6a1214fb47dd67dbbc33d9d2e51db9eb8e35a145c71e68f",
+   "imports": [],
+   "depends": [
+    "anyio",
+    "genai-prices",
+    "griffelib",
+    "httpx2",
+    "opentelemetry-api",
+    "pydantic",
+    "pydantic-graph",
+    "pydantic-handlebars",
+    "pyyaml",
+    "typing-inspection"
+   ]
+  },
+  "pydantic-core": {
+   "depends": [
+    "typing-extensions"
+   ],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pydantic_core-2.41.5-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "pydantic_core"
+   ],
+   "install_dir": "site",
+   "name": "pydantic_core",
+   "package_type": "package",
+   "sha256": "54703fa42a0d4d574283cfb8f08050ba7820c9a42b0a21bc1286407d9a9e54da",
+   "tool": {},
+   "unvendored_tests": false,
+   "version": "2.41.5"
+  },
+  "pydantic-graph": {
+   "name": "pydantic-graph",
+   "version": "2.78.0",
+   "file_name": "https://files.pythonhosted.org/packages/ae/44/e2d2c8429eab0bfe546f217df6609368509f409fcf6546c03b226a1c0816/pydantic_graph-2.78.0-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "1c7c7be460c3220a0337b0ff70ba5d668afcaaca4cdde55be1791475849078ce",
+   "imports": [],
+   "depends": [
+    "anyio",
+    "logfire-api",
+    "pydantic",
+    "typing-inspection"
+   ]
+  },
+  "pydantic-handlebars": {
+   "name": "pydantic-handlebars",
+   "version": "0.2.1",
+   "file_name": "https://files.pythonhosted.org/packages/55/11/364bc401f1d8fdb3947079fc43ffdfbfc9132d065981a03a95d2e87440c4/pydantic_handlebars-0.2.1-py3-none-any.whl",
+   "install_dir": "site",
+   "sha256": "c713427d6498cf4b66814447d54753a2748f8a8d3a9f00c194192ddb3df61e52",
+   "imports": [],
+   "depends": [
+    "pydantic"
+   ]
+  },
+  "pyyaml": {
+   "depends": [],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyyaml-6.0.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "imports": [
+    "_yaml",
+    "yaml"
+   ],
+   "install_dir": "site",
+   "name": "pyyaml",
+   "package_type": "package",
+   "sha256": "a05d2a48c13ed72a8c60c73b30b753a25c3a591bb66c15428b7e95e69a9e806f",
+   "tool": {},
+   "unvendored_tests": false,
+   "version": "6.0.3"
+  },
+  "sniffio": {
+   "depends": [],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/sniffio-1.3.1-py3-none-any.whl",
+   "imports": [
+    "sniffio"
+   ],
+   "install_dir": "site",
+   "name": "sniffio",
+   "package_type": "package",
+   "sha256": "1e0f350ca8eac5252c1af9a8d93a7edd70056c1eddf5661f6950688094d1f670",
+   "tool": {},
+   "unvendored_tests": true,
+   "version": "1.3.1"
+  },
+  "typing-extensions": {
+   "depends": [],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/typing_extensions-4.15.0-py3-none-any.whl",
+   "imports": [
+    "typing_extensions"
+   ],
+   "install_dir": "site",
+   "name": "typing-extensions",
+   "package_type": "package",
+   "sha256": "4fec68770a05408e668a4fa53d6bf4f0f684b9dacf820c7c5d6e97d3ad225e29",
+   "tool": {},
+   "unvendored_tests": false,
+   "version": "4.15.0"
+  },
+  "typing-inspection": {
+   "depends": [],
+   "file_name": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/typing_inspection-0.4.2-py3-none-any.whl",
+   "imports": [
+    "typing_inspection"
+   ],
+   "install_dir": "site",
+   "name": "typing-inspection",
+   "package_type": "package",
+   "sha256": "deb989630985f7a7296b90357a947a804a7612cecbb6439d6e71128e01f61051",
+   "tool": {},
+   "unvendored_tests": false,
+   "version": "0.4.2"
+  }
+ }
+}

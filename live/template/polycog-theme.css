@@ -1,0 +1,254 @@
+/* polycog-theme.css: the Polycog look (warm paper background, DM Serif Display headings,
+   Quicksand text, purple + gold accents, square uppercase controls), layered over webdemo.css.
+   Load it after webdemo.css; remove the <link> for the neutral template look.
+   Part of the template: you shouldn't need to edit this file. */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Quicksand:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --pc-purple-deep: #3c096c;
+  --pc-purple: #7b2fbe;
+  --pc-gold: #c47d20;
+  --pc-glow-purple: rgba(123, 47, 190, 0.1);
+  --pc-glow-gold: rgba(196, 125, 32, 0.1);
+  --pc-card-border: rgba(123, 47, 190, 0.14);
+  --pc-card-border-hover: rgba(123, 47, 190, 0.32);
+  --pc-btn-bg: var(--pc-purple-deep);
+  --pc-btn-bg-hover: var(--pc-purple);
+  --pc-btn-text: #ffffff;
+
+  --wd-bg: #f7f5f2;
+  --wd-surface: rgba(255, 255, 255, 0.72);
+  --wd-surface-2: rgba(60, 9, 108, 0.045);
+  --wd-text: #000000;
+  --wd-muted: rgba(0, 0, 0, 0.62);
+  --wd-border: var(--pc-card-border);
+  --wd-accent: var(--pc-purple);
+  --wd-accent-text: #ffffff;
+  --wd-accent-soft: rgba(123, 47, 190, 0.08);
+  --wd-success: #2f6b3e;
+  --wd-success-soft: rgba(47, 107, 62, 0.09);
+  --wd-warning: #8f5a14;
+  --wd-warning-soft: rgba(196, 125, 32, 0.12);
+  --wd-error: #a12a2a;
+  --wd-error-soft: rgba(161, 42, 42, 0.08);
+  --wd-water: #6d8fe0;
+  --wd-radius: 4px;
+  --wd-font: "Quicksand", system-ui, sans-serif;
+  --pc-font-display: "DM Serif Display", Georgia, serif;
+  --pc-solid: #fbfaf8; /* opaque surface for dialogs and toasts */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pc-purple-deep: #c9a3f0;
+    --pc-purple: #b98ae8;
+    --pc-gold: #e3a24a;
+    --pc-glow-purple: rgba(185, 138, 232, 0.1);
+    --pc-glow-gold: rgba(227, 162, 74, 0.07);
+    --pc-card-border: rgba(185, 138, 232, 0.18);
+    --pc-card-border-hover: rgba(185, 138, 232, 0.4);
+    --pc-btn-bg: #b98ae8;
+    --pc-btn-bg-hover: #cfaef2;
+    --pc-btn-text: #140c1e;
+    --wd-accent: var(--pc-purple);
+    --wd-border: var(--pc-card-border);
+    --wd-bg: #120c1a;
+    --wd-surface: rgba(255, 255, 255, 0.045);
+    --wd-surface-2: rgba(185, 138, 232, 0.08);
+    --wd-text: #f3efe9;
+    --wd-muted: rgba(243, 239, 233, 0.66);
+    --wd-accent-text: #140c1e;
+    --wd-accent-soft: rgba(185, 138, 232, 0.13);
+    --wd-success: #7fcf95;
+    --wd-success-soft: rgba(127, 207, 149, 0.1);
+    --wd-warning: #e8b46a;
+    --wd-warning-soft: rgba(227, 162, 74, 0.12);
+    --wd-error: #f08f86;
+    --wd-error-soft: rgba(240, 143, 134, 0.1);
+    --wd-water: #7fa2f0;
+    --pc-solid: #1b1325;
+  }
+}
+:root[data-theme="dark"] {
+  --pc-purple-deep: #c9a3f0;
+  --pc-purple: #b98ae8;
+  --pc-gold: #e3a24a;
+  --pc-glow-purple: rgba(185, 138, 232, 0.1);
+  --pc-glow-gold: rgba(227, 162, 74, 0.07);
+  --pc-card-border: rgba(185, 138, 232, 0.18);
+  --pc-card-border-hover: rgba(185, 138, 232, 0.4);
+  --pc-btn-bg: #b98ae8;
+  --pc-btn-bg-hover: #cfaef2;
+  --pc-btn-text: #140c1e;
+  --wd-accent: var(--pc-purple);
+  --wd-border: var(--pc-card-border);
+  --wd-bg: #120c1a;
+  --wd-surface: rgba(255, 255, 255, 0.045);
+  --wd-surface-2: rgba(185, 138, 232, 0.08);
+  --wd-text: #f3efe9;
+  --wd-muted: rgba(243, 239, 233, 0.66);
+  --wd-accent-text: #140c1e;
+  --wd-accent-soft: rgba(185, 138, 232, 0.13);
+  --wd-success: #7fcf95;
+  --wd-success-soft: rgba(127, 207, 149, 0.1);
+  --wd-warning: #e8b46a;
+  --wd-warning-soft: rgba(227, 162, 74, 0.12);
+  --wd-error: #f08f86;
+  --wd-error-soft: rgba(240, 143, 134, 0.1);
+  --wd-water: #7fa2f0;
+  --pc-solid: #1b1325;
+}
+
+/* ---------- page ---------- */
+
+body,
+.wd-loader {
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 0%, var(--pc-glow-purple), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 95% 5%, var(--pc-glow-gold), transparent 70%),
+    var(--wd-bg);
+  background-attachment: fixed;
+}
+body { font-weight: 400; }
+a { color: var(--wd-accent); text-underline-offset: 3px; }
+
+/* serif display headings, heavy like polycog.ai */
+.wd-header h1,
+.wd-loader h1,
+.wd-card > h2,
+.wd-card h3,
+.wd-dialog h2 {
+  font-family: var(--pc-font-display);
+  font-weight: 700;
+  color: var(--wd-text);
+}
+.wd-header h1 { font-size: clamp(2.2rem, 6vw, 3rem); line-height: 1.05; letter-spacing: -0.04em; }
+.wd-header p { font-weight: 300; font-size: 1.1rem; margin-top: 8px; }
+.wd-loader h1 { font-size: 2rem; letter-spacing: -0.035em; line-height: 1.1; }
+.wd-card > h2 { font-size: 1.5rem; letter-spacing: -0.025em; line-height: 1.2; margin-bottom: 16px; }
+.wd-card h3 { letter-spacing: -0.02em; }
+.wd-dialog h2 { font-size: 1.6rem; letter-spacing: -0.03em; }
+
+/* small purple uppercase label with a leading rule: <p class="wd-eyebrow">Demo</p> */
+.wd-eyebrow,
+.wd-header .wd-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  color: var(--wd-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.wd-eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+
+/* ---------- cards & panels ---------- */
+
+.wd-page { gap: 20px; padding-top: 40px; }
+.wd-card {
+  background: var(--wd-surface);
+  border-color: var(--pc-card-border);
+  padding: 28px;
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wd-card:hover { border-color: var(--pc-card-border-hover); }
+@media (max-width: 480px) { .wd-card { padding: 20px; } }
+
+.wd-loader-card {
+  background: var(--wd-surface);
+  border-color: var(--pc-card-border);
+  border-radius: var(--wd-radius);
+  box-shadow: none;
+  backdrop-filter: blur(6px);
+}
+.wd-loader-sub { font-weight: 300; }
+.wd-stage progress { accent-color: var(--pc-gold); }
+
+.wd-field > span { font-weight: 600; letter-spacing: 0.01em; }
+input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select {
+  border-radius: 2px;
+  background: var(--pc-solid);
+  border-color: var(--pc-card-border);
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible { border-color: var(--wd-accent); }
+
+details > summary { font-weight: 600; }
+
+/* ---------- buttons: square, uppercase, letter-spaced ---------- */
+
+.wd-btn {
+  border-radius: 0;
+  border-color: var(--pc-btn-bg);
+  background: var(--pc-btn-bg);
+  color: var(--pc-btn-text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 11px 22px;
+  transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+.wd-btn:hover { filter: none; background: var(--pc-btn-bg-hover); border-color: var(--pc-btn-bg-hover); }
+.wd-btn-quiet {
+  background: transparent;
+  color: var(--wd-text);
+  border-color: rgba(127, 127, 127, 0.3);
+}
+.wd-btn-quiet:hover { background: var(--wd-accent-soft); border-color: var(--wd-accent); color: var(--wd-text); }
+.wd-btn-small { padding: 6px 12px; font-size: 0.75rem; }
+/* disabled buttons don't react to hover */
+.wd-btn:disabled:hover { background: var(--pc-btn-bg); border-color: var(--pc-btn-bg); }
+.wd-btn-quiet:disabled:hover { background: transparent; border-color: rgba(127, 127, 127, 0.3); }
+
+/* ---------- alerts, tables, inspector ---------- */
+
+.wd-alert { border-radius: 2px; border-left: 3px solid var(--wd-accent); font-weight: 500; }
+.wd-alert[data-tone="success"] { border-left-color: var(--wd-success); }
+.wd-alert[data-tone="warning"] { border-left-color: var(--pc-gold); }
+.wd-alert[data-tone="error"] { border-left-color: var(--wd-error); }
+
+[data-table] th {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-table] tr[aria-current="true"] td { background: var(--wd-accent-soft); }
+[data-table] tr[aria-current="true"] td:first-child { box-shadow: inset 3px 0 0 var(--wd-accent); }
+
+.wd-llm-entry { border-radius: 2px; background: var(--pc-solid); border-color: var(--pc-card-border); }
+.wd-msg pre, .wd-schema pre, [data-log] { border-radius: 2px; }
+.wd-msg-role { color: var(--pc-gold); }
+.wd-msg[data-role="assistant"] .wd-msg-role { color: var(--wd-accent); }
+
+/* ---------- chips, playback, ledger ---------- */
+
+.wd-chip { border-color: var(--pc-card-border-hover); }
+.wd-chip:hover { color: var(--wd-accent); }
+.wd-player-steps li { border-radius: 2px; }
+.wd-player-steps li[aria-current="step"] { box-shadow: inset 3px 0 0 var(--wd-accent); }
+.wd-player-counter { letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+.wd-ledger th { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.wd-where[data-where="network"] { color: var(--pc-gold); }
+
+/* ---------- chrome ---------- */
+
+.wd-llm-pill {
+  background: var(--pc-solid);
+  border-color: var(--pc-card-border);
+  box-shadow: 0 4px 20px var(--pc-glow-purple);
+  font-weight: 500;
+}
+.wd-theme-toggle {
+  background: var(--pc-solid);
+  border-color: var(--pc-card-border);
+  box-shadow: 0 4px 20px var(--pc-glow-purple);
+}
+.wd-theme-toggle:hover { color: var(--wd-accent); }
+.wd-toast { background: var(--pc-solid); border-radius: 2px; }
+.wd-dialog { background: var(--pc-solid); border-color: var(--pc-card-border); border-radius: var(--wd-radius); }
+.wd-dialog fieldset { border-color: var(--pc-card-border); border-radius: 2px; }
+.wd-dialog legend { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--wd-accent); }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Hello: a speech bubble with gold dots; Polycog purple + gold -->
+  <rect width="32" height="32" rx="7" fill="#3C096C"/>
+  <path d="M7 9.5a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 25 9.5v8a2.5 2.5 0 0 1-2.5 2.5H14l-4.5 4v-4h0A2.5 2.5 0 0 1 7 17.5z" fill="#F7F5F2"/>
+  <circle cx="11.5" cy="13.5" r="1.6" fill="#E3A24A"/>
+  <circle cx="16" cy="13.5" r="1.6" fill="#E3A24A"/>
+  <circle cx="20.5" cy="13.5" r="1.6" fill="#E3A24A"/>
+</svg>

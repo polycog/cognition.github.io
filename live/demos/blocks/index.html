@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blocks World</title>
+  <meta name="description" content="Language at the edges, planning in your browser">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="../../template/webdemo.css">
+  <!-- the Polycog look; remove this line for the neutral template style -->
+  <link rel="stylesheet" href="../../template/polycog-theme.css">
+  <style>
+    .bw-page { max-width: 74rem; }
+    .bw-main { display: grid; grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); gap: 20px; align-items: start; }
+    .bw-left { display: grid; gap: 20px; }
+    @media (max-width: 54rem) { .bw-main { grid-template-columns: 1fr; } }
+
+    .bw-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+    .bw-pair textarea { font-family: var(--wd-mono, ui-monospace, monospace); }
+    .bw-choice { border: 0; padding: 0; margin: 0 0 12px; }
+    .bw-choice legend { font-size: 0.92rem; color: var(--wd-muted); padding: 0; margin-bottom: 2px; }
+    .bw-contract { background: var(--wd-surface-2); border-left: 3px solid var(--pc-gold, var(--wd-warning)); padding: 10px 12px; margin: 8px 0 0; overflow-x: auto; white-space: pre; }
+    .bw-size { color: var(--wd-muted); font-size: 0.92rem; margin: 0 0 10px; font-variant-numeric: tabular-nums; }
+
+    /* the stage: the one bold element */
+    .bw-caption { text-align: center; color: var(--wd-muted); margin: 0 0 8px; min-height: 1.5em; }
+    .bw-stage { --tile: 2.5rem; --col: 4rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 12px 2.5rem; padding-top: 8px; }
+    .bw-area { position: relative; width: calc(var(--cols) * var(--col)); height: calc(var(--rows) * var(--tile)); }
+    .bw-table { width: calc(var(--cols) * var(--col) + 1rem); margin: 0 -0.5rem; border-top: 3px solid color-mix(in srgb, var(--wd-muted) 60%, transparent); display: flex; padding: 0 0.5rem; }
+    .bw-table span { width: var(--col); text-align: center; color: var(--wd-muted); font-size: 0.85rem; padding-top: 4px; font-variant-numeric: tabular-nums; }
+    .bw-table span.is-src, .bw-table span.is-dst { color: var(--wd-accent); font-weight: 700; }
+    .bw-block {
+      position: absolute; box-sizing: border-box;
+      left: calc(var(--x) * var(--col) + (var(--col) - var(--tile)) / 2); bottom: calc(var(--y) * var(--tile));
+      width: var(--tile); height: calc(var(--tile) - 2px); margin-bottom: 2px;
+      display: grid; place-items: center; border-radius: 6px;
+      background: var(--fill); color: var(--ink); font-weight: 700; font-size: calc(var(--tile) * 0.48);
+      box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
+      transition: left var(--wd-step-ms, 420ms) ease, bottom var(--wd-step-ms, 420ms) ease, outline-color 0.2s;
+      outline: 3px solid transparent; outline-offset: 2px;
+    }
+    .bw-block.is-home { outline-color: var(--pc-gold, var(--wd-warning)); }
+    .bw-block.is-moving { z-index: 2; }
+    .bw-goal { --tile: 1.25rem; --col: 1.9rem; }
+    .bw-goal .bw-block { box-shadow: none; transition: none; border-radius: 3px; }
+    .bw-goal .bw-table span { font-size: 0.75rem; }
+    .bw-goal-label { text-align: center; color: var(--wd-muted); font-size: 0.85rem; margin: 0 0 4px; }
+    .bw-legend { text-align: center; color: var(--wd-muted); font-size: 0.85rem; margin: 10px 0 0; }
+    .bw-legend i { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.1em; border-radius: 3px; outline: 2px solid var(--pc-gold, var(--wd-warning)); outline-offset: 1px; margin: 0 calc(0.4em + 3px) 0 3px; /* clear of the outline, which margins don't count */ }
+    .bw-empty { color: var(--wd-muted); max-width: 30ch; text-align: center; margin: auto; padding: 6rem 0; }
+    @media (prefers-reduced-motion: reduce) { .bw-block { transition: none; } }
+
+    .bw-stat { text-align: center; color: var(--wd-muted); font-size: 0.92rem; margin: 12px 0 0; min-height: 1.4em; font-variant-numeric: tabular-nums; }
+    .bw-compare { margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <main class="wd-page bw-page">
+    <header class="wd-header">
+      <p class="wd-eyebrow">Cognition demo</p>
+      <h1>Blocks World, solved in your browser</h1>
+      <p>Describe where the blocks are and where they should go. A language model reads each description into a
+        typed contract, and the cognition planner finds the fewest moves, all on your machine.</p>
+    </header>
+
+    <div class="bw-main">
+      <div class="bw-left">
+        <!-- 1. language -> contract: read_puzzle(start_text, goal_text, reading) -->
+        <form class="wd-card" data-action="read_puzzle">
+          <h2>Describe the puzzle</h2>
+          <label class="wd-field"><span>Start</span>
+            <textarea name="start_text" rows="3" maxlength="400" data-value="start_text"
+              placeholder="A is on the table in stack 1 and C is on A. B is on the table in stack 2."></textarea></label>
+          <label class="wd-field"><span>Goal</span>
+            <textarea name="goal_text" rows="2" maxlength="400" data-value="goal_text"
+              placeholder="A is on B, and B is on C."></textarea></label>
+          <div class="wd-chips" aria-label="Example puzzles">
+            <button type="button" class="wd-chip" data-action="example"
+              data-arg-start="There are three stacks. A is on the table in stack 1 and C is on A. B is on the table in stack 2."
+              data-arg-goal="A is on B, and B is on C.">Sussman anomaly</button>
+            <button type="button" class="wd-chip" data-action="example"
+              data-arg-start="Stack 1 has A, B, C, D, E from bottom to top. Stacks 2 and 3 are empty."
+              data-arg-goal="E is on the table in stack 1. D is on top of E, C is on top of D, B is on top of C, and A is on top of B.">Flip a tower</button>
+            <button type="button" class="wd-chip" data-action="example"
+              data-arg-start="There are two stacks. B is on A, and A is on the table in stack 1. C is on the table in stack 2."
+              data-arg-goal="A is on B, and B is on the table in stack 1. C is on the table in stack 2.">Only two stacks</button>
+            <button type="button" class="wd-chip" data-action="example"
+              data-arg-start="A is on the table in stack 1 and B is on A. C is on B. D is on the table in stack 2 and E is on D. F is on the table in stack 3. G is on the table in stack 4."
+              data-arg-goal="G is on the table in stack 1 and F is on G. Stack 2 is empty. E is on the table in stack 3, D is on E, and C is on D. B is on the table in stack 4 and A is on B.">Seven blocks</button>
+          </div>
+          <fieldset class="bw-choice">
+            <legend>How the model's reading becomes stacks</legend>
+            <label class="wd-radio"><input type="radio" name="reading" value="relations" checked>
+              The model writes facts ("C on A"); code builds the stacks</label>
+            <label class="wd-radio"><input type="radio" name="reading" value="direct">
+              The model writes the stacks itself</label>
+          </fieldset>
+          <button type="submit" class="wd-btn">Read the puzzle</button>
+          <p class="wd-msg-line" role="status" data-text="read_msg" data-bind-data-tone="read_tone"></p>
+        </form>
+
+        <!-- 2. contract -> plan: plan(stacks, start_lines, goal_lines, search); each edit runs check(...) -->
+        <form class="wd-card" data-action="plan">
+          <h2>Check the contract</h2>
+          <p class="wd-muted" style="margin-top: 0">This is everything the language model is allowed to produce.
+            One line per stack, bottom to top. Edit it freely; planning only ever reads these fields.</p>
+          <label class="wd-field"><span>Number of stacks</span>
+            <input name="stacks" type="number" min="1" max="4" value="3"
+                   data-value="stacks" data-action="check" data-on="input" data-debounce="150"></label>
+          <div class="bw-pair">
+            <label class="wd-field"><span>Start</span>
+              <textarea name="start_lines" rows="4" spellcheck="false" autocomplete="off"
+                data-value="start_lines" data-action="check" data-on="input" data-debounce="150">1: A C
+2: B
+3:</textarea></label>
+            <label class="wd-field"><span>Goal</span>
+              <textarea name="goal_lines" rows="4" spellcheck="false" autocomplete="off"
+                data-value="goal_lines" data-action="check" data-on="input" data-debounce="150">1: C B A
+2:
+3:</textarea></label>
+          </div>
+          <p class="bw-size" data-text="contract_size"></p>
+          <p class="wd-msg-line" data-tone="error" data-text="contract_error" data-show="contract_error" hidden></p>
+          <p class="wd-msg-line" data-tone="warning" data-text="contract_hint" data-show="contract_hint" hidden></p>
+          <details data-show="contract_json" style="margin-bottom: 12px">
+            <summary>The typed contract (JSON)</summary>
+            <pre class="bw-contract" aria-label="Typed contract" data-text="contract_json"></pre>
+          </details>
+          <fieldset class="bw-choice">
+            <legend>Search</legend>
+            <label class="wd-radio"><input type="radio" name="search" value="astar" checked>
+              A*: tries the most promising arrangements first</label>
+            <label class="wd-radio"><input type="radio" name="search" value="bfs">
+              Breadth-first: tries every arrangement, nearest first</label>
+          </fieldset>
+          <div class="wd-row">
+            <button type="submit" class="wd-btn" data-bind-disabled="plan_disabled">Plan in my browser</button>
+            <button type="button" class="wd-btn wd-btn-quiet" data-cancel="plan" data-show="$busy_plan" hidden>Stop search</button>
+          </div>
+          <p class="wd-msg-line" data-text="plan_msg" data-bind-data-tone="plan_tone"></p>
+        </form>
+      </div>
+
+      <!-- 3. the plan: the stage, playback, and the numbered steps -->
+      <section class="wd-card" data-player="plan_frames" data-frame="frame">
+        <h2>The plan</h2>
+        <div data-render="blocks" aria-live="polite"></div>
+        <p class="bw-stat" data-text="search_stat"></p>
+        <div data-player-controls></div>
+        <ol data-player-steps></ol>
+        <div class="bw-compare" data-show="compare" hidden>
+          <h3>Breadth-first and A*, side by side</h3>
+          <div data-table="compare"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="wd-card">
+      <h2>What ran where</h2>
+      <div data-ledger></div>
+      <details style="margin-top: 16px">
+        <summary>Python log</summary>
+        <div data-log style="margin-top: 8px"></div>
+      </details>
+    </section>
+  </main>
+
+  <script type="module">
+    import "./ui.js";
+    import config from "./demo.config.js";
+    import { start } from "../../template/webdemo.js";
+    start(config);
+  </script>
+</body>
+</html>
