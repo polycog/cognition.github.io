@@ -27,7 +27,7 @@ export default {
       // 3B: on 15 test descriptions it read 7 correctly with the "facts" reading (direct: 4); 1.5B read 6 (2).
       // It reads all four example chips correctly with facts, and none with direct.
       // (about 1.7 GB to download, once; Water jugs uses the same model, so it's often cached)
-      model: "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+      model: "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
       // used on devices that report 4 GB of memory or less (Chrome/Edge/Android report it; Safari doesn't)
       lowMemoryModel: "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
     },

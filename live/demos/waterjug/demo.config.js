@@ -25,7 +25,7 @@ export default {
     webllm: {
       // ids from WebLLM's prebuilt model list; q4f16 builds fall back to q4f32 when the GPU needs it
       // 3B: reads which jug must hold the target far more reliably than 1.5B (about 1.7 GB to download, once)
-      model: "Qwen2.5-3B-Instruct-q4f16_1-MLC",
+      model: "Qwen2.5-1.5B-Instruct-q4f16_1-MLC",
       // used on devices that report 4 GB of memory or less (Chrome/Edge/Android report it; Safari doesn't)
       lowMemoryModel: "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
     },
